@@ -27,11 +27,15 @@
     "web-vitals": "^2.1.4"
   },
   "scripts": {
-    "predeploy": "yarn run build",
-    "deploy": "gh-pages -d build",
-    "start": "react-scripts start",
-    "build": "react-scripts build",
-    "test": "react-scripts test",
+    "start": "npm run build && python3 -m http.server 8000 --bind 127.0.0.1 --directory dist",
+    "build": "node portfolio/build.mjs",
+    "test": "npm run build && node --check portfolio/app.js && node portfolio/check.mjs",
+    "pdf": "python3 portfolio/pdf.py",
+    "predeploy": "npm test",
+    "deploy": "gh-pages -d dist --dotfiles",
+    "start:legacy": "react-scripts start",
+    "build:legacy": "react-scripts build",
+    "test:legacy": "react-scripts test",
     "eject": "react-scripts eject",
     "fix-lint-errors": "eslint cv --fix"
   },
