@@ -26,6 +26,21 @@ for (const [lang, page] of [['en','index.html'], ['nb','no.html']]) {
     assert(ids.includes(project.id));
     assert(!project.to || project.to>=project.from,project.id);
   }
+  const microsoft=data.certs.filter(c=>c[0]==='Microsoft');
+  assert.equal(microsoft.length,7);
+  assert.equal(new Set(microsoft.map(c=>c[5])).size,7);
+  assert.equal((html.match(/class="cert microsoft"/g)||[]).length,microsoft.length);
+  assert.equal((html.match(/class="cert-status"/g)||[]).length,microsoft.length);
+  for(const [,title,code,earned,expires,link] of microsoft) {
+    assert(link.startsWith(contact.microsoft+'credentials/'));
+    assert.match(link,/\/credentials\/[0-9a-f]{16}$/);
+    assert(html.includes('href="'+link+'"'),title);
+    assert(html.includes('datetime="'+earned+'"'),code);
+    if (expires) {
+      assert(earned<expires,code);
+      assert(html.includes('data-active-until="'+expires+'"'),code);
+    }
+  }
   const json = JSON.parse(html.match(/<script type="application\/ld\+json">([^<]*)<\/script>/)[1]);
   assert.equal(json.name,contact.name);
   assert.equal(json.url,contact.url);

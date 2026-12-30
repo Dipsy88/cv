@@ -65,11 +65,14 @@ function build(lang){
   function cert([issuer,title,code,start,end,url]){
     const id=issuer.toLowerCase();
     const brand=issuer==='Microsoft'?'<span class="ms"><i></i><i></i><i></i><i></i></span>':issuer==='Oracle'?'<span class="ora"></span>':svg('Award',24);
+    const verify=t('Verify','Se bevis');
+    const active=issuer==='Microsoft'
+      ? `<span class="cert-status"${end?' data-active-until="'+end+'"':''}${end?' hidden':''}>${t('Active','Aktiv')}</span>` : '';
     return `<li class="cert ${id}">
       <span class="issuer-icon" aria-hidden="true">${brand}</span>
-      <div><span class="cert-title">${esc(title)}</span><span class="cert-id">${issuer} · ${code}</span></div>
-      <span class="cert-date">${t('Earned','Oppnådd')} ${date(start)}${end?'<br>'+t('Expiry','Utløpsdato')+' '+date(end):''}</span>
-      ${url?link(url,svg('Link',16)+t('Credential','Bevis'),'proof'):''}
+      <div><span class="cert-title">${esc(title)}</span><span class="cert-id">${issuer} · ${code}${active}</span></div>
+      <span class="cert-date">${t('Earned','Oppnådd')} ${time(start)}${end?'<br>'+t('Expires','Utløper')+' '+time(end):''}</span>
+${url?`      <a class="proof" href="${esc(url)}" target="_blank" rel="noopener noreferrer" aria-label="${verify} · ${esc(title)}">${svg('Link',16)}${verify}</a>`:''}
     </li>`;
   }
   const doc=(long=false)=>'assets/Dipesh-Pradhan-'+t('EN','NO')+(long?'-'+t('Detailed','Detaljert'):'')+'.pdf';
@@ -147,19 +150,18 @@ function build(lang){
   <div class="spoken">${svg('Languages',19)}<b>${t('Languages','Språk')}</b> ${p.languages}</div>
 </div></section>
 <section id="research" class="section wrap">
-<h2>${t('Research &amp; education','Forskning og utdanning')}</h2>
+<div class="section-top"><h2>${t('Research &amp; education','Forskning og utdanning')}</h2>${link(contact.scholar,svg('BookOpen',19)+'Google Scholar','proof scholar')}</div>
 <div class="split">
   <div class="research-copy"><p>${esc(p.research)}</p>
-  <div class="academic-links">${link(contact.thesis,t('PhD research','Doktorgradsarbeid'))} ${link(contact.scholar,'Google Scholar')} ${link(contact.orcid,'ORCID')} ${link(contact.researchgate,'ResearchGate')}</div>
-  <details class="papers"><summary>${svg('BookOpen',19)} ${t('Selected publications','Utvalgte publikasjoner')}${plus}</summary>
+  <div class="academic-links">${link(contact.thesis,t('PhD thesis','Doktoravhandling'))} ${link(contact.defence,t('PhD defence','Disputas'))} ${link(contact.orcid,'ORCID')} ${link(contact.researchgate,'ResearchGate')}</div>
+  <details class="papers"><summary>${svg('BookOpen',19)} ${t('Selected publications','Utvalgte publikasjoner')} (${papers.length})${plus}</summary>
   ${papers.map(([year,topic,journal,doi])=>link('https://doi.org/'+doi,esc(topic)+'<small>'+esc(journal)+' · '+year+'</small>','paper')).join('')}</details>
   </div>
   <div class="degrees">${education.map(([degree,college,date])=>`<div>${svg('GraduationCap',24)}<div><h3>${esc(degree)}</h3><p>${esc(college)}</p><small>${date}</small></div></div>`).join('')}</div>
 </div></section>
 <section id="credentials" class="tint"><div class="section wrap">
 <div class="section-top"><h2>${t('Certifications','Sertifiseringer')}</h2>${link(contact.microsoft,svg('Award',18)+'Microsoft Learn','proof')}</div>
-<ul class="certs">${certs.slice(0,4).map(cert).join('')}</ul>
-<details class="more"><summary>${t('Other certifications','Andre sertifiseringer')} (${certs.length-4})${plus}</summary><ul class="certs">${certs.slice(4).map(cert).join('')}</ul></details>
+<ul class="certs">${certs.map(cert).join('')}</ul>
 <details class="more"><summary>${t('Courses &amp; training','Kurs og videreutdanning')} (${courses.length})${plus}</summary><ul class="courses">${courses.map(([a,b,c])=>`<li><b>${esc(b)}</b><span>${esc(a)} · ${c}</span></li>`).join('')}</ul></details>
 </div></section>
 </main>

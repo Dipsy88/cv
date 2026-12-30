@@ -125,7 +125,10 @@ details[open]>summary .plus,summary:hover .plus{color:var(--blue);background:var
 .skill-grid p,.degrees p,.research-copy>p{color:var(--copy);margin-top:12px;line-height:1.7}
 .spoken{flex-wrap:wrap;padding-top:24px;border-top:1px solid var(--line);color:var(--copy)}
 .spoken b{color:var(--ink)}
-.split{display:grid;grid-template-columns:1.15fr 1fr;gap:9%;margin-top:36px}
+.split{display:grid;grid-template-columns:1.15fr 1fr;gap:9%}
+.scholar{padding:7px 14px;min-height:42px;border-radius:8px;background:var(--accent)}
+.scholar:hover{box-shadow:inset 0 0 0 1px var(--blue)}
+
 .research-copy>p{margin:0;font-size:1.12rem}
 .academic-links{flex-wrap:wrap;gap:8px 20px;font-weight:700;margin:22px 0 26px;font-size:.95rem}
 .academic-links a:hover,.proof:hover,.paper:hover,.foot-links a:hover,.address:hover,.mail:hover{ text-decoration:underline;text-underline-offset:4px}
@@ -134,13 +137,20 @@ details[open]>summary .plus,summary:hover .plus{color:var(--blue);background:var
 .more summary .plus,.papers .plus{margin-left:auto}
 .paper{display:block;padding:5px 0 18px}
 .paper small,.cert-id{display:block;margin-top:4px}
-.degrees{display:grid;gap:25px}
+.degrees{display:grid;align-content:start;gap:25px}
 .degrees>div{display:flex;gap:15px;align-items:flex-start}
 .degrees p{margin:4px 0;line-height:1.4}
 .certs,.courses{padding:0;list-style:none}
-.cert,.courses li{gap:18px;border-bottom:1px solid var(--line);padding:19px 0}
+.cert,.courses li{gap:22px;border-bottom:1px solid var(--line);padding:15px 0}
 .cert:first-child{border-top:1px solid var(--line)}
-.cert>div{flex:1}
+.cert>div{flex:1;min-width:0}
+.cert-id{display:flex;align-items:center;flex-wrap:wrap;gap:5px 12px}
+.cert-status{font-size:.8rem;font-weight:700;color:#146445;background:#dcf5ea;padding:1px 9px;border-radius:5px}
+:root[data-theme=dark] .cert-status{color:#9be8c5;background:#103b36}
+.cert .proof{min-width:88px;justify-content:center;border-radius:8px;border:1px solid var(--line);background:var(--paper)}
+.cert .proof:hover{background:var(--accent);text-decoration:none}
+.cert-date time{white-space:nowrap}
+
 .cert-title{font-weight:700;font-size:1.075rem;line-height:1.3}
 .cert-id,.cert-date,.courses span{font-size:.92rem;line-height:1.5;color:var(--muted)}
 .cert-date{text-align:right}
@@ -234,10 +244,9 @@ body:has(dialog[open]){overflow:hidden}
  .split{grid-template-columns:1fr;gap:32px;margin-top:24px}
  .cert{display:grid;grid-template-columns:40px 1fr;gap:7px 14px}
  .cert-date,.cert .proof{grid-column:2;text-align:left}
- .cert-date br{display:initial}
- .cert-date br:after{content:" "}
  .cert-date{display:block}
- .cert .proof{min-height:32px}
+ .cert .proof{min-height:40px;justify-self:start;margin-top:3px;padding:0 12px}
+ .cert .issuer-icon{align-self:start;margin-top:3px}
 }
 @media(max-width:560px){
  :root{--bar:62px}
@@ -278,7 +287,9 @@ body:has(dialog[open]){overflow:hidden}
  .foot-links{gap:17px}
  .mail,.address{font-size:1rem;overflow-wrap:anywhere}
  .dialog-inner{padding:28px 20px}
- .cert-title{font-size:1.01rem}
+ .cert-title{font-size:1.01rem;display:block}
+ .cert{grid-template-columns:32px minmax(0,1fr);gap:6px 12px}
+ .cert .issuer-icon{width:32px}
 }
 @media(max-width:480px){
  .hero{grid-template-columns:minmax(0,1fr) 29%}

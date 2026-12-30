@@ -1,11 +1,12 @@
-// Text appears on both the site and the printable CV. Dates use YYYY-MM.
+// Text appears on both the site and the printable CV. Dates use YYYY-MM or YYYY-MM-DD, depending on the available precision.
 export const contact = {
   name: 'Dipesh Pradhan', email: 'dipesh.pradhan@outlook.com',
   github: 'https://github.com/Dipsy88', linkedin: 'https://www.linkedin.com/in/dipeshpradhan/',
   scholar: 'https://scholar.google.com/citations?user=MTJKnF0AAAAJ&hl=en',
   researchgate: 'https://www.researchgate.net/profile/Dipesh-Pradhan',
   orcid: 'https://orcid.org/0000-0002-1549-4555',
-  thesis: 'https://www.simula.no/about/news/dipesh-pradhan-successfully-defended-his-phd',
+  defence: 'https://www.simula.no/about/news/dipesh-pradhan-successfully-defended-his-phd',
+  thesis: 'https://scholar.google.com/citations?view_op=view_citation&hl=en&user=MTJKnF0AAAAJ&citation_for_view=MTJKnF0AAAAJ:3fE2CSJIrl8C',
   microsoft: 'https://learn.microsoft.com/en-us/users/dipeshpradhan-9615/',
   url: 'https://dipsy88.github.io/cv/'
 };
@@ -14,8 +15,8 @@ export function profile(lang) {
   const t = (en, nb) => lang === 'nb' ? nb : en;
   const title = t('Tech Lead & Software Architect','Tech lead og løsningsarkitekt');
   const intro = t(
-    'I’m a full-stack consultant at Gren Utvikling with over 12 years in software development. I build services in Java, Kotlin and React for Norwegian public agencies and Nordic banks.',
-    'Jeg er fullstackutvikler og konsulent i Gren Utvikling med over 12 års erfaring. Jeg utvikler tjenester i Java, Kotlin og React for norske etater og nordiske banker.'
+    'I’m a lead developer and architect at Gren Utvikling with 15 years of experience in software engineering. I’ve built tax services in Java and React for Skatteetaten and led the move from SVN to Git for over 300 applications and components at Tietoevry.',
+    'Jeg er ledende utvikler og arkitekt i Gren Utvikling og har 15 års erfaring med programvareutvikling. I Skatteetaten utviklet jeg tjenester for skatteoppgjøret i Java og React. I Tietoevry ledet jeg flyttingen av over 300 applikasjoner og komponenter fra SVN til Git.'
   );
   const location = t('Oslo region, Norway','Oslo-området, Norge');
   const projects = [
@@ -89,7 +90,7 @@ export function profile(lang) {
     }
   ];
   const jobs=[
-    ['Gren Utvikling','2023-10',null,t('Expert developer & technical architect','Ekspertutvikler og teknisk arkitekt'),t('Consulting in public administration, telecoms and energy. My work spans software architecture, hands-on development and technical leadership.', 'Konsulentoppdrag i offentlig sektor, telekom og energi. Jeg jobber med arkitektur, utvikling og teknisk ledelse.'),'Braces'],
+    ['Gren Utvikling','2023-10',null,t('Lead developer & architect','Ledende utvikler og arkitekt'),t('Consulting in public administration, telecoms and energy. My work spans software architecture, hands-on development and technical leadership.', 'Konsulentoppdrag i offentlig sektor, telekom og energi. Jeg jobber med arkitektur, utvikling og teknisk ledelse.'),'Braces'],
     ['Sopra Steria','2021-08','2023-09',t('Senior engineer','Senioringeniør'),t('Developed services for NAV. I also served on the department’s technical committee and presented ways to monitor and troubleshoot applications.', 'Utviklet tjenester for NAV. Jeg deltok også i avdelingens fagkomité og holdt foredrag om overvåking og feilsøking.'),'Layers'],
     ['Tietoevry','2019-08','2021-07','Tech lead',t('Worked in a department of over 25 developers building loan and credit applications for the Nordic banking market.', 'Jobbet i en avdeling med over 25 utviklere som laget låne- og kredittløsninger for nordiske banker.'),'Building2'],
     ['Simula Research Laboratory','2015-01','2019-07',t('Research engineer & PhD fellow','Forskningsingeniør og stipendiat'),t('Worked on Certus and MELODIC. Returned for a 20% appointment from September to November 2019.', 'Jobbet i Certus og MELODIC. Kom tilbake i 20 % stilling fra september til november 2019.'),'Microscope'],
@@ -113,22 +114,25 @@ export function profile(lang) {
   const languages=t('Norwegian, English, Nepali and Hindi','Norsk, engelsk, nepalsk og hindi');
   const research=t('When there isn’t time to run every software test, which ones should run first? In my doctoral work at Simula, I used evolutionary algorithms to explore that question with Cisco Systems Norway.', 'Når det ikke er tid til å kjøre alle testene, hvilke bør vi kjøre først? I doktorgradsarbeidet mitt ved Simula brukte jeg evolusjonære algoritmer til å undersøke dette sammen med Cisco Systems Norway.');
   const papers=[
-    [2021,t('Clustering for multi-objective test optimization','Gruppering av tester med flere mål'),'IEEE Transactions on Software Engineering','10.1109/TSE.2018.2882176'],
+    [2021,t('CBGA-ES+ · Optimizing software tests with genetic algorithms','CBGA-ES+ · Testoptimalisering med genetiske algoritmer'),'IEEE Transactions on Software Engineering','10.1109/TSE.2018.2882176'],
     [2019,t('Dynamic test prioritization with rule mining','Dynamisk prioritering av tester med regelutvinning'),'Journal of Systems and Software','10.1016/j.jss.2019.03.064'],
-    [2019,t('Adapting tests for untested configurations','Tilpasning av tester til uprøvde konfigurasjoner'),'Information and Software Technology','10.1016/j.infsof.2019.03.007']
+    [2019,t('Grouping data centers for distributed cloud deployments','Gruppering av datasentre i distribuerte skyløsninger'),'WAINA · Springer','10.1007/978-3-030-15035-8_101'],
+    [2019,t('Adapting tests for untested configurations','Tilpasning av tester til uprøvde konfigurasjoner'),'Information and Software Technology','10.1016/j.infsof.2019.03.007'],
+    [2016,t('Selecting software tests within a time budget','Valg av tester når tiden er begrenset'),'GECCO · ACM','10.1145/2908812.2908850']
   ];
-  const badge=id=>'https://www.credly.com/badges/'+id+'/public_url';
-  // Show issue dates for historical records. Only show a validity date when documented.
+  // Microsoft Learn lists the four role-based expiry dates in local time.
+  // Link to the public record, never the account dashboard or sharing parameters.
+  const learn=id=>contact.microsoft+'credentials/'+id;
   const certs=[
-    ['Microsoft','Azure Administrator Associate','AZ-104','2023-11','2027-11-14','https://learn.microsoft.com/en-us/users/dipeshpradhan-9615/credentials/6881dd7c2417d2e6'],
+    ['Microsoft','Azure Solutions Architect Expert','AZ-305','2023-11-26','2027-11-27',learn('8d288360de956c2a')],
+    ['Microsoft','DevOps Engineer Expert','AZ-400','2022-07-31','2027-11-14',learn('305eb0c54955bd14')],
+    ['Microsoft','Azure Developer Associate','AZ-204','2021-09-15','2027-09-16',learn('826f3dd4724b41e7')],
+    ['Microsoft','Azure Administrator Associate','AZ-104','2023-11-13','2027-11-14',learn('6881dd7c2417d2e6')],
+    ['Microsoft','Azure Data Fundamentals','DP-900','2021-04-03',null,learn('dbbe788d5c675d9f')],
+    ['Microsoft','Azure AI Fundamentals','AI-900','2021-02-06',null,learn('8f8fb14b42db1541')],
+    ['Microsoft','Azure Fundamentals','AZ-900','2021-01-30',null,learn('712bb9d31662b4f2')],
     ['Oracle','Oracle Cloud Infrastructure 2025 Certified Architect Associate','OCI','2025-04','2027-04'],
     ['Oracle','Oracle Cloud Infrastructure Foundations Associate','OCI','2025-03'],
-    ['Microsoft','Azure Solutions Architect Expert','AZ-305','2023-11'],
-    ['Microsoft','DevOps Engineer Expert','AZ-400','2022-07',null,badge('5e829527-ea41-4264-9224-09b333b21375')],
-    ['Microsoft','Azure Developer Associate','AZ-204','2021-09',null,badge('ff798154-ae37-4297-9be7-a83a55d8530b')],
-    ['Microsoft','Azure Data Fundamentals','DP-900','2021-04',null,badge('97bf703e-191f-479d-9825-9f6b7fd905fb')],
-    ['Microsoft','Azure AI Fundamentals','AI-900','2021-02',null,badge('d70d68c6-caee-4dab-96b4-8aa5f6dbd360')],
-    ['Microsoft','Azure Fundamentals','AZ-900','2021-01',null,badge('c23b1719-2d63-43fb-9bb8-ac95593a6d8e')],
     ['ISTQB','Certified Tester Foundation Level','CTFL','2013-02']
   ];
   const courses=[

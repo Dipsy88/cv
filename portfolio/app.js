@@ -65,6 +65,11 @@
     if(expanded)one('[data-older] summary').focus({preventScroll:true});
     else one('#experience').scrollIntoView({block:'start'});
   };
+  // Microsoft Learn shows the expiry just before midnight UTC, on the
+  // previous UTC day relative to the displayed Norwegian date.
+  for(const badge of all('[data-active-until]')){
+    badge.hidden=Date.now()>=Date.parse(badge.dataset.activeUntil+'T00:00:00Z');
+  }
   for(const upcoming of all('[data-upcoming]')){
     const today=new Intl.DateTimeFormat('sv-SE',{year:'numeric',month:'2-digit',timeZone:'Europe/Oslo'}).format(new Date());
     if(today>=upcoming.dataset.upcoming)upcoming.remove();
