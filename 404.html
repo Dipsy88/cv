@@ -1,0 +1,16 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<script>
+// GitHub shows this page for every other old address. The CV downloads have the same names on the new site.
+const pdf=location.pathname.match(/\/assets\/Dipesh-Pradhan-(?:EN|EN-Detailed|NO|NO-Detaljert)\.pdf$/);
+location.replace('https://dipeshpradhan.no'+(pdf?pdf[0]:'/en'));
+</script>
+<noscript><meta http-equiv="refresh" content="0; url=https://dipeshpradhan.no/en"></noscript>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Dipesh Pradhan · CV</title>
+<style>body{font:1.1rem/1.6 system-ui,sans-serif;max-width:34rem;margin:20vh auto 0;padding:0 1.5rem}</style>
+</head>
+<body><p>My CV has moved to <a href="https://dipeshpradhan.no/en">dipeshpradhan.no/en</a>.</p></body>
+</html>
