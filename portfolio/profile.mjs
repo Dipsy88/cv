@@ -21,12 +21,6 @@ export function profile(lang) {
   const location = t('Oslo region, Norway','Oslo-området, Norge');
   const projects = [
     {
-      id:'statnett', client:'Statnett', icon:'UtilityPole', color:'blue', from:'2027-01', to:null,
-      project:t('Consultant from Gren Utvikling','Konsulent fra Gren Utvikling'), role:'Tech lead',
-      brief:t('My assignment as tech lead at Statnett starts in January 2027. Gren Utvikling is my employer.', 'Oppdraget som tech lead hos Statnett starter i januar 2027. Jeg er ansatt i Gren Utvikling.'),
-      points:[], stack:[]
-    },
-    {
       id:'skatteoppgjor',client:'Skatteetaten',icon:'Landmark',color:'red',from:'2025-05',to:'2026-12',
       project:t('Skatteoppgjør · Tax settlement','Skatteoppgjør'),role:t('Full-stack developer','Fullstackutvikler'),via:'Gren Utvikling',
       brief:t('I worked on the Java services behind the annual tax settlement for individuals and businesses. I also built features for the public service that handles withholding tax on dividends.', 'Jeg jobbet med Java-tjenestene bak det årlige skatteoppgjøret for personer og næringsdrivende. Jeg utviklet også funksjonalitet i publikumsløsningen for kildeskatt på aksjeutbytte.'),
@@ -90,7 +84,7 @@ export function profile(lang) {
     }
   ];
   const jobs=[
-    ['Gren Utvikling','2023-10',null,t('Lead developer & architect','Ledende utvikler og arkitekt'),t('Consulting in public administration, telecoms and energy. My work spans software architecture, hands-on development and technical leadership.', 'Konsulentoppdrag i offentlig sektor, telekom og energi. Jeg jobber med arkitektur, utvikling og teknisk ledelse.'),'Braces'],
+    ['Gren Utvikling','2023-10',null,t('Lead developer & architect','Ledende utvikler og arkitekt'),t('Consulting in public administration and telecoms. My work spans software architecture, hands-on development and technical leadership.', 'Konsulentoppdrag i offentlig sektor og telekom. Jeg jobber med arkitektur, utvikling og teknisk ledelse.'),'Braces'],
     ['Sopra Steria','2021-08','2023-09',t('Senior engineer','Senioringeniør'),t('Developed services for NAV. I also served on the department’s technical committee and presented ways to monitor and troubleshoot applications.', 'Utviklet tjenester for NAV. Jeg deltok også i avdelingens fagkomité og holdt foredrag om overvåking og feilsøking.'),'Layers'],
     ['Tietoevry','2019-08','2021-07','Tech lead',t('Worked in a department of over 25 developers building loan and credit applications for the Nordic banking market.', 'Jobbet i en avdeling med over 25 utviklere som laget låne- og kredittløsninger for nordiske banker.'),'Building2'],
     ['Simula Research Laboratory','2015-01','2019-07',t('Research engineer & PhD fellow','Forskningsingeniør og stipendiat'),t('Worked on Certus and MELODIC. Returned for a 20% appointment from September to November 2019.', 'Jobbet i Certus og MELODIC. Kom tilbake i 20 % stilling fra september til november 2019.'),'Microscope'],

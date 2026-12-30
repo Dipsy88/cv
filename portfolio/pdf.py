@@ -134,10 +134,10 @@ def generate(long):
     if long:
         y=employers(y);y=expertise(y,6);end(language(y))
         y=header(t('Consulting at Gren Utvikling','Oppdrag via Gren Utvikling'))
-        for x in projects[:5]:y=project(x,y,True)
+        for x in gren_projects:y=project(x,y,True)
         end(y)
         y=header(t('Earlier projects','Tidligere prosjekter'))
-        for x in projects[5:]:y=project(x,y,True)-8
+        for x in earlier_projects:y=project(x,y,True)-8
         end(y)
         y=header(t('Education, research & credentials','Utdanning, forskning og sertifiseringer'))
         y=education(y+10)
@@ -153,7 +153,7 @@ def generate(long):
         end(y)
     else:
         y=section(t('Assignments through Gren Utvikling','Oppdrag via Gren Utvikling'),y)
-        for x in projects[:5]:y=project(x,y,False)
+        for x in gren_projects:y=project(x,y,False)
         y=section(t('Technical leadership','Teknisk ledelse'),y)
         y=para(t('At Tietoevry, I introduced Kubernetes and a shared Jenkins pipeline for a department building loan software for more than 35 banks in Norway and Finland.', 'I Tietoevry innførte jeg Kubernetes og en felles leveranseløype i Jenkins i en avdeling som utviklet låneløsninger for over 35 banker i Norge og Finland.')+t(' I mentored developers and set up two forums for sharing and reviewing designs.', ' Jeg veiledet utviklere og startet to fagfora der vi diskuterte arkitektur og gjenbruk av løsninger.'),y)
         end(y)
@@ -167,6 +167,8 @@ for lang in ('en','nb'):
     fullmonths=t('January February March April May June July August September October November December','januar februar mars april mai juni juli august september oktober november desember').split()
     months=t('Jan Feb Mar Apr May Jun Jul Aug Sep Oct Nov Dec','jan. feb. mars apr. mai juni juli aug. sep. okt. nov. des.').split()
     p=json.loads(subprocess.check_output(['node','--input-type=module','-e',"import {profile} from './profile.mjs';console.log(JSON.stringify(profile('"+lang+"')))"]))
-    ct=p['contact'];projects=p['projects']
+    ct=p['contact']
+    gren_projects=[x for x in p['projects'] if x.get('via')=='Gren Utvikling']
+    earlier_projects=[x for x in p['projects'] if x.get('via')!='Gren Utvikling']
     for long in (False,True):generate(long)
 
